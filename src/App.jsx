@@ -51,7 +51,7 @@ function App() {
 
   return (
     <div className="container mx-auto py-20 max-w-[1280px]">
-      <h1 className="text-[30px] font-bold underline capitalize text-center">
+      <h1 className="!text-[30px] !font-bold !underline !capitalize !text-center">
         Libary Management System
       </h1>
       <Form

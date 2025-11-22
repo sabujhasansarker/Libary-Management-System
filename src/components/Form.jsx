@@ -35,13 +35,47 @@ const Form = ({ hendelAdd, hendelEdit, updateBook }) => {
       copies: "",
     });
   };
+  const fields = [
+    {
+      label: "Title",
+      id: "title",
+      type: "text",
+      placeholder: "Book Title",
+      name: "title",
+      value: title,
+    },
+    {
+      label: "Author",
+      id: "author",
+      type: "text",
+      placeholder: "Author Name",
+      name: "author",
+      value: author,
+    },
+    {
+      label: "Genre",
+      id: "genre",
+      type: "select",
+      placeholder: "Genre",
+      name: "genre",
+      value: genre,
+    },
+    {
+      label: "Copies",
+      id: "copies",
+      type: "number",
+      placeholder: "Copies",
+      name: "copies",
+      value: copies,
+    },
+  ];
   return (
     <form
       onSubmit={hendelSubmit}
-      className="p-10 bg-[#f5f5f5] rounded-[30px] mt-10"
+      className="p-10 !bg-[#fff] rounded-[30px] mt-10"
     >
       <div className="flex flex-row gap-4 mb-4">
-        <div className="text-left">
+        <div className="text-left w-full">
           <label
             htmlFor="coverImage"
             className="block text-gray-700 text-sm font-bold mb-2"
@@ -51,85 +85,59 @@ const Form = ({ hendelAdd, hendelEdit, updateBook }) => {
           <input
             type="file"
             id="coverImage"
-            className="border rounded w-full py-2 placeholder-gray-500 px-3 text-gray-300 leading-tight focus:outline-none focus:shadow-outline"
+            className="!border !rounded !w-full !py-2 !placeholder-gray-500 !px-3 !text-gray-300 !leading-tight !focus:outline-none !focus:shadow-outline"
           />
         </div>
-        <div className="text-left">
-          <label
-            htmlFor="title"
-            className="block text-gray-700 text-sm font-bold mb-2"
-          >
-            Title
-          </label>
-          <input
-            type="text"
-            id="title"
-            placeholder="Book Title"
-            name="title"
-            value={title}
-            onChange={(e) => setNewBook({ ...newBook, title: e.target.value })}
-            className="border rounded w-full py-2 placeholder-gray-500 px-3 border-gray-300 leading-tight focus:outline-none focus:shadow-outline"
-          />
-        </div>
-        <div className="text-left">
-          <label
-            htmlFor="author"
-            className="block text-gray-700 text-sm font-bold mb-2"
-          >
-            Author
-          </label>
-          <input
-            type="text"
-            id="author"
-            placeholder="Author Name"
-            name="author"
-            value={author}
-            onChange={(e) => setNewBook({ ...newBook, author: e.target.value })}
-            className="border rounded w-full py-2 placeholder-gray-500 px-3 border-gray-300 leading-tight focus:outline-none focus:shadow-outline"
-          />
-        </div>
-        <div className="text-left">
-          <label
-            htmlFor="genre"
-            className="block text-gray-700 text-sm font-bold mb-2"
-          >
-            Genre
-          </label>
-          <select
-            name="genre"
-            value={genre}
-            onChange={(e) => setNewBook({ ...newBook, genre: e.target.value })}
-            className="border rounded w-full py-[6px] placeholder-gray-500 px-3 border-gray-300 leading-tight focus:outline-none focus:shadow-outline"
-          >
-            <option value="" disabled>
-              Select Genre
-            </option>
-            <option value="Fantasy">Fantasy</option>
-            <option value="Sci-Fi">Sci-Fi</option>
-            <option value="Mystery">Mystery</option>
-            <option value="Horror">Horror</option>
-            <option value="Romance">Romance</option>
-            <option value="Non-Fiction">Non-Fiction</option>
-          </select>
-        </div>
-        <div className="text-left">
-          <label
-            htmlFor="copies"
-            className="block text-gray-700 text-sm font-bold mb-2"
-          >
-            Copies
-          </label>
-          <input
-            type="number"
-            id="copies"
-            placeholder="Number of copies"
-            name="copies"
-            value={copies}
-            onChange={(e) => setNewBook({ ...newBook, copies: e.target.value })}
-            min="0"
-            className="border rounded w-full py-2 placeholder-gray-500 px-3 border-gray-300 leading-tight focus:outline-none focus:shadow-outline"
-          />
-        </div>
+        {fields.map((field) =>
+          field.type === "select" ? (
+            <div className="text-left w-full" key={field.id}>
+              <label
+                htmlFor={field.id}
+                className="block text-gray-700 text-sm font-bold mb-2"
+              >
+                {field.label}
+              </label>
+              <select
+                name={field.name}
+                value={field.value}
+                onChange={(e) =>
+                  setNewBook({ ...newBook, [field.name]: e.target.value })
+                }
+                className="!border !rounded !w-full !py-2 !placeholder-gray-500 !px-3 !border-gray-300 !leading-tight !focus:outline-none !focus:shadow-outline"
+              >
+                <option value="" disabled>
+                  Select Genre
+                </option>
+                <option value="Fantasy">Fantasy</option>
+                <option value="Sci-Fi">Sci-Fi</option>
+                <option value="Mystery">Mystery</option>
+                <option value="Horror">Horror</option>
+                <option value="Romance">Romance</option>
+                <option value="Non-Fiction">Non-Fiction</option>
+              </select>
+            </div>
+          ) : (
+            <div key={field.id} className="text-left w-full">
+              <label
+                htmlFor={field.id}
+                className="block text-gray-700 text-sm font-bold mb-2"
+              >
+                {field.label}
+              </label>
+              <input
+                type={field.type}
+                id={field.id}
+                placeholder={field.placeholder}
+                name={field.name}
+                value={field.value}
+                onChange={(e) =>
+                  setNewBook({ ...newBook, [field.name]: e.target.value })
+                }
+                className="!border !rounded !w-full !py-2 !placeholder-gray-500 !px-3 !border-gray-300 !leading-tight !focus:outline-none !focus:shadow-outline"
+              />
+            </div>
+          )
+        )}
       </div>
       <button
         type="submit"
