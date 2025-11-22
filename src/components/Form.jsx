@@ -16,12 +16,10 @@ const Form = ({ hendelAdd, hendelEdit, updateBook }) => {
   const hendelSubmit = (e) => {
     e.preventDefault();
     const newBook = {
-      id: Date.now(),
       title,
       author,
       genre,
       copies,
-      createdAt: new Date().toISOString(),
     };
     if (updateBook) {
       hendelEdit(updateBook.id, newBook);
@@ -77,14 +75,15 @@ const Form = ({ hendelAdd, hendelEdit, updateBook }) => {
       <div className="flex flex-row gap-4 mb-4">
         <div className="text-left w-full">
           <label
-            htmlFor="coverImage"
+            htmlFor="cover_image"
             className="block text-gray-700 text-sm font-bold mb-2"
           >
             Cover Image
           </label>
           <input
             type="file"
-            id="coverImage"
+            id="cover_image"
+            name="cover_image"
             className="!border !rounded !w-full !py-2 !placeholder-gray-500 !px-3 !text-gray-300 !leading-tight !focus:outline-none !focus:shadow-outline"
           />
         </div>

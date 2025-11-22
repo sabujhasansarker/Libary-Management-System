@@ -24,9 +24,9 @@ const List = ({ books, hendelDelete, hendelEdit }) => {
               } ${index === books.length - 1 ? "border-b-0" : ""}`}
             >
               <td className="py-3 px-6">
-                {book.coverImage ? (
+                {book.cover_image ? (
                   <img
-                    src={book.coverImage}
+                    src={book.cover_image}
                     alt="Cover"
                     className="w-12 h-12 object-cover rounded"
                   />
@@ -40,7 +40,7 @@ const List = ({ books, hendelDelete, hendelEdit }) => {
                 {book.genre ? book.genre : "N/A"}
               </td>
               <td className="py-[30px] px-6 font-medium">{book.copies}</td>
-              <td className="py-[30px] px-6 font-medium">{book.createdAt}</td>
+              <td className="py-[30px] px-6 font-medium">{book.created_at}</td>
               <td className="py-[30px] px-6 text-center">
                 <button
                   onClick={() => hendelEdit(book)}
