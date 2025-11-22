@@ -37,15 +37,12 @@ function App() {
   ]);
   const [updateBook, setUpdateBook] = useState(null);
   const [message, setMessage] = useState({ success: false, message: "" });
-  const hendelDelete = (id) => {
-    const newBooks = books.filter((book) => book.id !== id);
-    setBooks(newBooks);
-  };
   const hendelAdd = async (newBook) => {
     const response = await fetch(`${wpData.apiUrl}/create`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
+        "X-WP-Nonce": wpData.nonce,
       },
       body: JSON.stringify(newBook),
     });
@@ -56,9 +53,38 @@ function App() {
       setMessage({ success: false, message: "" });
     }, 3000);
   };
-  const hendelEdit = (id, updatedBook) => {
-    const newBooks = books.map((book) => (book.id === id ? updatedBook : book));
-    setBooks(newBooks);
+  const hendelDelete = async (id) => {
+    const response = await fetch(`${wpData.apiUrl}/delete/${id}`, {
+      method: "DELETE",
+      headers: {
+        "X-WP-Nonce": wpData.nonce,
+      },
+    });
+    const data = await response.json();
+    setMessage({ success: data.success, message: data.message });
+    hendelFetchData();
+    setTimeout(() => {
+      setMessage({ success: false, message: "" });
+    }, 3000);
+  };
+  const hendelEdit = async (id, updatedBook) => {
+    const response = await fetch(`${wpData.apiUrl}/edit/${id}`, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+        "X-WP-Nonce": wpData.nonce,
+      },
+      body: JSON.stringify(updatedBook),
+    });
+    const data = await response.json();
+    setMessage({
+      success: data.success ? data.success : false,
+      message: data.message,
+    });
+    hendelFetchData();
+    setTimeout(() => {
+      setMessage({ success: false, message: "" });
+    }, 3000);
     setUpdateBook(null);
   };
   const hendelFetchData = async () => {

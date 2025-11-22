@@ -15,14 +15,15 @@ const Form = ({ hendelAdd, hendelEdit, updateBook }) => {
   const { title, author, genre, copies } = newBook;
   const hendelSubmit = (e) => {
     e.preventDefault();
-    const newBook = {
+    let newBook = {
       title,
       author,
       genre,
       copies,
     };
     if (updateBook) {
-      hendelEdit(updateBook.id, newBook);
+      newBook.id = Number(updateBook.id);
+      hendelEdit(newBook.id, newBook);
     } else {
       hendelAdd(newBook);
     }
@@ -140,9 +141,10 @@ const Form = ({ hendelAdd, hendelEdit, updateBook }) => {
       </div>
       <button
         type="submit"
-        className="bg-[#4CAF50] cursor-pointer hover:bg-[#45a049] block text-white font-bold py-3 px-10 rounded focus:outline-none focus:shadow-outline"
+        disabled={updateBook === newBook}
+        className="bg-[#4CAF50] !text-[16px] cursor-pointer hover:bg-[#45a049] disabled:cursor-not-allowed disabled:bg-gray-400 block text-white font-bold py-3 px-10 rounded focus:outline-none focus:shadow-outline"
       >
-        Add Book
+        {updateBook ? "Update Book" : "Add Book"}
       </button>
     </form>
   );
