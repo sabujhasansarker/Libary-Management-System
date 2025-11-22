@@ -1,3 +1,4 @@
+import { Image } from "lucide-react";
 import { useEffect, useState } from "react";
 
 const Form = ({ hendelAdd, hendelEdit, updateBook }) => {
@@ -6,13 +7,14 @@ const Form = ({ hendelAdd, hendelEdit, updateBook }) => {
     author: "",
     genre: "",
     copies: "",
+    cover_image: "",
   });
   useEffect(() => {
     if (updateBook) {
       setNewBook(updateBook);
     }
   }, [updateBook]);
-  const { title, author, genre, copies } = newBook;
+  const { title, author, genre, copies, cover_image } = newBook;
   const hendelSubmit = (e) => {
     e.preventDefault();
     let newBook = {
@@ -20,6 +22,7 @@ const Form = ({ hendelAdd, hendelEdit, updateBook }) => {
       author,
       genre,
       copies,
+      cover_image,
     };
     if (updateBook) {
       newBook.id = Number(updateBook.id);
@@ -32,6 +35,7 @@ const Form = ({ hendelAdd, hendelEdit, updateBook }) => {
       author: "",
       genre: "",
       copies: "",
+      cover_image: "",
     });
   };
   const fields = [
@@ -68,6 +72,20 @@ const Form = ({ hendelAdd, hendelEdit, updateBook }) => {
       value: copies,
     },
   ];
+  const hendelCoverImage = (e) => {
+    if (typeof wp !== "undefined" && wp.media) {
+      const frame = wp.media({
+        multiple: false,
+      });
+
+      frame.on("select", function () {
+        const attachment = frame.state().get("selection").first().toJSON();
+        setNewBook({ ...newBook, cover_image: attachment.url });
+      });
+
+      frame.open();
+    }
+  };
   return (
     <form
       onSubmit={hendelSubmit}
@@ -81,12 +99,16 @@ const Form = ({ hendelAdd, hendelEdit, updateBook }) => {
           >
             Cover Image
           </label>
-          <input
-            type="file"
-            id="cover_image"
-            name="cover_image"
-            className="!border !rounded !w-full !py-2 !placeholder-gray-500 !px-3 !text-gray-300 !leading-tight !focus:outline-none !focus:shadow-outline"
-          />
+          <div
+            className="flex flex-row gap-2 cursor-pointer"
+            onClick={(e) => hendelCoverImage(e)}
+          >
+            {cover_image?.length > 0 ? (
+              <img src={cover_image} alt="Cover Image" className="h-20" />
+            ) : (
+              <Image className="w-20 h-20" />
+            )}
+          </div>
         </div>
         {fields.map((field) =>
           field.type === "select" ? (
